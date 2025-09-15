@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peer Evaluation Helper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Peer Evaluation Helper</h1>
+
+      <section class="controls">
+        <div class="control">
+          <label for="groupSize">Group size (including you)</label>
+          <input id="groupSize" type="number" min="2" max="12" value="4" />
+          <button id="applySize">Apply</button>
+          <button id="resetEven">Reset to equal 7</button>
+          <label for="projectGrade" style="margin-left:12px;">Project grade (X)</label>
+          <input id="projectGrade" type="number" step="0.1" min="0" max="10" value="7" />
+        </div>
+        <p class="hint">
+          Total points have a cap at 7 × group size. You can be below that cap; if changes would push the average above 7, other unlocked sliders adjust down to keep the average ≤ 7. Values are limited to 0–10.
+        </p>
+      </section>
+
+      <section id="summary" class="summary">
+        <div><strong>Total points:</strong> <span id="totalPoints">28</span></div>
+        <div><strong>Average:</strong> <span id="average">7.0</span></div>
+      </section>
+
+      <section id="membersSection">
+        <table class="members">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th class="score-col">Score</th>
+              <th class="slider-col">Adjust</th>
+              <th>Lock</th>
+              <th>Projected</th>
+            </tr>
+          </thead>
+          <tbody id="membersBody"></tbody>
+        </table>
+      </section>
+
+      <section class="notes">
+        <details>
+          <summary>How the grading works</summary>
+          <p>
+            Everyone gets 7 by default. You distribute 7 × group size points
+            among members (including yourself). The sliders here keep the sum
+            constant so the average remains 7.
+          </p>
+          <p>
+            Individual grade (from peers) = ((S − 7) × 0.1 + 1) × X, where S is
+            the average grade given by peers and X is the project grade.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
